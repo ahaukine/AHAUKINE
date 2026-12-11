@@ -1,4 +1,4 @@
-/* Practical AI® · Plantilla PPTX de clase · Kit de marca v0.1
+/* Practical AI® · Plantilla PPTX de clase · Kit de marca v0.2
    Genera plantilla-clase.pptx (16:9, 13.33 x 7.5 in) con tema, layouts y 10 diapositivas modelo.
    Uso: npm install pptxgenjs && node src/generar_pptx.js
    Cambiar la paleta: editar PAL (y THEME, que se deriva de PAL). */
@@ -13,7 +13,7 @@ const SKILL_THEME = process.env.APPLY_THEME; // ruta opcional a apply_theme.js
 
 const PAL = { azul: "016BB8", marino: "0B2545", cielo: "7CC4F2", ambar: "F2A541", verde: "00857F",
   rojo: "C0392B", niebla: "E6F0F9", papel: "F4F7FB", blanco: "FFFFFF", linea: "D6DEE8", gris: "5A6B7D", tinta: "14325C" };
-const FONT = "Segoe UI";      // [SUPUESTO] ver guia-marca.md §4
+const FONT = "Segoe UI";      // [VALIDADO] ver guia-marca.md §4
 const MONO = "Consolas";
 const PIE = "Practical AI® · Material de clase elaborado con asistencia de IA · Revisado por el docente";
 

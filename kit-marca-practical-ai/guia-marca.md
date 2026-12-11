@@ -1,6 +1,6 @@
 # Kit de marca Practical AI® para cursos · v0.1
 
-📋 **Estado:** primera versión para revisión (11-dic-2026). Todo lo marcado **[SUPUESTO]** es propuesta mía y requiere tu visto bueno; lo marcado **[HECHO]** sale de un activo oficial.
+📋 **Estado:** v0.2 (11-dic-2026). Paleta y tipografía **[VALIDADO]** por Arturo Cervantes el 11-dic-2026. **[HECHO]** = tomado de un activo oficial. Pendientes: logo en alta resolución y co-marca UNISANT.
 
 ## 1. Contenido del kit
 
@@ -25,21 +25,21 @@
 | Token | Hex | Estado | Uso | Contraste |
 |---|---|---|---|---|
 | Azul Practical | `#016BB8` | [HECHO] | Marca: títulos de sección, enlaces, íconos, progreso | 5.5:1 sobre blanco (AA) |
-| Marino | `#0B2545` | [SUPUESTO] | Texto principal; fondo de portada y divisores | 15.4:1 sobre blanco (AAA) |
-| Cielo | `#7CC4F2` | [SUPUESTO] | Acento sobre marino | 8.1:1 sobre marino |
-| Ámbar | `#F2A541` | [SUPUESTO] | Énfasis puntual: botón principal, dato clave, actividad | 7.5:1 con texto marino |
-| Verde | `#00857F` | [SUPUESTO] | Correcto / logrado | 4.5:1 sobre blanco |
-| Rojo | `#C0392B` | [SUPUESTO] | Alerta / error | — |
-| Niebla | `#E6F0F9` | [SUPUESTO] | Fondo de tarjeta destacada | — |
-| Papel | `#F4F7FB` | [SUPUESTO] | Fondo general | — |
-| Línea | `#D6DEE8` | [SUPUESTO] | Bordes | — |
-| Gris | `#5A6B7D` | [SUPUESTO] | Texto secundario, fuentes | 5.5:1 sobre blanco (AA) |
+| Marino | `#0B2545` | [VALIDADO] | Texto principal; fondo de portada y divisores | 15.4:1 sobre blanco (AAA) |
+| Cielo | `#7CC4F2` | [VALIDADO] | Acento sobre marino | 8.1:1 sobre marino |
+| Ámbar | `#F2A541` | [VALIDADO] | Énfasis puntual: botón principal, dato clave, actividad | 7.5:1 con texto marino |
+| Verde | `#00857F` | [VALIDADO] | Correcto / logrado | 4.5:1 sobre blanco |
+| Rojo | `#C0392B` | [VALIDADO] | Alerta / error | — |
+| Niebla | `#E6F0F9` | [VALIDADO] | Fondo de tarjeta destacada | — |
+| Papel | `#F4F7FB` | [VALIDADO] | Fondo general | — |
+| Línea | `#D6DEE8` | [VALIDADO] | Bordes | — |
+| Gris | `#5A6B7D` | [VALIDADO] | Texto secundario, fuentes | 5.5:1 sobre blanco (AA) |
 
 **Proporción sugerida:** 60 % papel/blanco · 30 % marino y azul · 10 % ámbar. El ámbar nunca como fondo de bloques grandes ni para texto sobre blanco (contraste insuficiente).
 
 **Racional del marino:** el logo IDBlock+ | Practical AI se describe en tu Drive como "azul marino metálico"; el marino da continuidad a esa línea sin competir con el azul del logo.
 
-## 4. Tipografía **[SUPUESTO]**
+## 4. Tipografía **[VALIDADO]**
 
 | Rol | Fuente | Tamaño PPTX | Tamaño HTML |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Portada → Objetivos de aprendizaje → Agenda → Concepto clave (capas intera
 
 ## 9. Pendientes para cerrar v1.0
 
-1. Validar marino, ámbar y tipografía (o darme el manual si existe).
+1. ~~Validar marino, ámbar y tipografía~~ ✅ validado 11-dic-2026.
 2. Logo en alta resolución.
 3. Logo y reglas de co-marca de UNISANT.
 4. Definir si el pie debe llevar URL (`practicalai.tech`) y redes.
