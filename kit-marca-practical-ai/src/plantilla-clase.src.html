@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase · Practical AI®</title>
+<!--
+  PLANTILLA DE CLASE · Practical AI® · Kit de marca v0.1
+  Cómo usarla: edite solo el objeto D (dentro de <script>, al final). Todo el contenido sale de ahí.
+  Archivo autocontenido: logos incrustados, sin fuentes ni librerías externas; funciona sin internet.
+-->
+<style>
+:root{
+  --pai-azul:#016BB8;--pai-marino:#0B2545;--pai-cielo:#7CC4F2;--pai-ambar:#F2A541;
+  --pai-verde:#00857F;--pai-rojo:#C0392B;--pai-niebla:#E6F0F9;--pai-papel:#F4F7FB;
+  --pai-blanco:#FFFFFF;--pai-linea:#D6DEE8;--pai-gris:#5A6B7D;
+  --pai-font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pai-font-mono:Consolas,"SF Mono",Menlo,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--pai-papel);color:var(--pai-marino);font:16.5px/1.6 var(--pai-font)}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--pai-azul)}
+:focus-visible{outline:3px solid var(--pai-ambar);outline-offset:2px}
+
+/* Navegación */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,37,69,.97);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:4px;padding:0 12px}
+nav .brand{display:flex;align-items:center;padding:8px 14px 8px 0;margin-right:6px;border-right:1px solid #24406a}
+nav .brand img{height:38px;display:block}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav a{color:#c9d8ea;text-decoration:none;padding:15px 11px;font-size:14px;white-space:nowrap}
+nav a:hover,nav a.on{color:#fff;box-shadow:inset 0 -3px var(--pai-ambar)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--pai-cielo);z-index:30;width:0}
+
+/* Portada */
+.hero{background:var(--pai-marino);color:#fff;padding:60px 0 54px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:340px;background:var(--iso) no-repeat center/contain;opacity:.07;pointer-events:none}
+.hero .cobrand{display:flex;align-items:center;gap:14px;margin-bottom:26px;min-height:38px}
+.hero .cobrand img{max-height:44px}
+.hero .cobrand .cli{font-weight:700;font-size:14px;letter-spacing:.04em;color:#fff;border:1.5px dashed #47648c;border-radius:8px;padding:8px 12px}
+.hero small{color:var(--pai-cielo);letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:13px}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:780px;margin:12px 0 14px}
+.hero p{color:#c9d8ea;max-width:640px;margin:0 0 24px;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:#c9d8ea;font-size:14px;margin-bottom:26px}
+.meta b{color:#fff;font-weight:600}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font:700 15px var(--pai-font);cursor:pointer;background:var(--pai-ambar);color:var(--pai-marino);text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #47648c;margin-left:8px}
+.btn.sm{padding:8px 16px;font-size:14px}
+.btn.az{background:var(--pai-azul);color:#fff}
+.btn.lt{background:#fff;color:var(--pai-marino);border:1px solid var(--pai-linea)}
+
+/* Secciones */
+section{padding:56px 0 8px}
+.kicker{color:var(--pai-azul);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+section>.wrap>h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+.lead{color:var(--pai-gris);max-width:700px;margin:0 0 26px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.card{background:#fff;border:1px solid var(--pai-linea);border-radius:var(--r);padding:20px}
+.src{font-size:12.5px;color:var(--pai-gris);margin-top:12px}
+
+/* Objetivos */
+.obj{display:flex;gap:14px;align-items:flex-start}
+.obj .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pai-azul);color:#fff;font-weight:700;display:grid;place-items:center}
+.obj h3{font-size:17px;margin:4px 0 4px}
+.obj p{margin:0;color:var(--pai-gris);font-size:15px}
+.bloom{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--pai-azul);background:var(--pai-niebla);border-radius:999px;padding:2px 9px;margin-top:8px}
+
+/* Agenda */
+.ag{display:grid;gap:10px}
+.ag .it{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--pai-linea);border-radius:12px;padding:12px 16px}
+.ag .t{font-weight:700;color:var(--pai-azul);font-variant-numeric:tabular-nums}
+.ag h3{font-size:16.5px;font-weight:600}
+.ag p{margin:2px 0 0;font-size:14px;color:var(--pai-gris)}
+.ag .tipo{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tipo.expo{background:var(--pai-niebla);color:var(--pai-azul)}
+.tipo.prac{background:#fdecd2;color:#7a4b07}
+.tipo.disc{background:#d5efed;color:#005c58}
+.tipo.eval{background:#e9e4f5;color:#4b3a7a}
+.ag .it.ahora{border-color:var(--pai-azul);box-shadow:0 0 0 2px var(--pai-azul)}
+@media(max-width:560px){.ag .it{grid-template-columns:1fr}.ag .tipo{justify-self:start}}
+
+/* Concepto en capas */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:start}
+@media(max-width:760px){.split{grid-template-columns:1fr}.detail{position:static!important}.btn.ghost{margin:10px 0 0}}
+.layer{display:block;width:100%;text-align:left;border:1px solid var(--pai-linea);background:#fff;border-radius:12px;padding:13px 16px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.layer b{font-size:16.5px;display:block}
+.layer span{color:var(--pai-gris);font-size:14px}
+.layer.on{background:var(--pai-azul);color:#fff;border-color:var(--pai-azul)}
+.layer.on span{color:#dcebf8}
+.detail{position:sticky;top:76px;background:var(--pai-marino);color:#fff;border-radius:var(--r);padding:24px}
+.detail h3{font-size:22px;margin-bottom:8px;color:var(--pai-cielo)}
+.detail p{margin:0 0 10px;color:#e1eaf5}
+.detail .ej{background:#14325c;border-left:3px solid var(--pai-ambar);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+
+/* Cifras */
+.stat b{display:block;font:700 44px/1 var(--pai-font);color:var(--pai-azul);letter-spacing:-.02em}
+.stat span{display:block;margin:8px 0 6px}
+.stat em{font-size:12px;color:var(--pai-gris);font-style:normal}
+
+/* Práctica */
+.paso{display:flex;gap:12px;margin-bottom:10px}
+.paso b{flex:none;color:var(--pai-azul)}
+.prompt{position:relative;background:var(--pai-marino);color:#e7eef7;border-radius:12px;padding:50px 18px 18px;font:14px/1.6 var(--pai-font-mono);white-space:pre-wrap;margin:6px 0 0}
+.prompt .copy{position:absolute;top:10px;right:10px}
+.prompt .ph{color:var(--pai-ambar)}
+.aviso{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--pai-niebla);font-size:14.5px}
+
+/* Quiz */
+.q{margin-bottom:14px}
+.q h3{font-size:17px;font-weight:600;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--pai-linea);background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:6px;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:var(--pai-azul)}
+.opt.ok{background:#e0f3f1;border-color:var(--pai-verde)}
+.opt.no{background:#f8e3e0;border-color:var(--pai-rojo)}
+.fb{font-size:14.5px;margin-top:6px;min-height:1.2em}
+.score{font-weight:700;color:var(--pai-azul)}
+
+/* Preguntas en vivo */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fbtn{border:1px solid var(--pai-linea);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
+.fbtn.on{background:var(--pai-marino);color:#fff;border-color:var(--pai-marino)}
+.pq{background:#fff;border:1px solid var(--pai-linea);border-radius:12px;padding:16px;margin-bottom:10px}
+.pq.done{border-left:4px solid var(--pai-verde)}
+.pq h3{font-size:16.5px;font-weight:600;margin-bottom:8px}
+.pq textarea{width:100%;min-height:62px;border:1px solid var(--pai-linea);border-radius:8px;padding:10px;font:inherit;font-size:15px;resize:vertical;color:inherit}
+.pq .who{font-size:12.5px;color:var(--pai-gris);margin-bottom:6px}
+.addq{display:flex;gap:8px;margin:14px 0}
+.addq input{flex:1;border:1px solid var(--pai-linea);border-radius:999px;padding:10px 16px;font:inherit}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.bar .count{color:var(--pai-gris);font-size:14px;margin-right:auto}
+
+/* Cierre */
+.cierre{background:var(--pai-marino);color:#fff;border-radius:var(--r);padding:28px}
+.cierre h3{color:var(--pai-cielo);font-size:20px;margin-bottom:8px}
+.cierre ul{margin:0;padding-left:20px;color:#e1eaf5}
+.cierre li{margin-bottom:6px}
+.res a{color:var(--pai-cielo)}
+
+footer{margin-top:56px;border-top:1px solid var(--pai-linea);background:#fff}
+footer .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 20px;font-size:13px;color:var(--pai-gris)}
+footer img{height:48px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pai-marino);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{nav,.progress,.btn,.filters,.addq,.bar{display:none!important}body{background:#fff}section{padding:24px 0 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Inicio"><img src="{{LOGO_BLANCO}}" alt="Practical AI"></a>
+    <div class="links" id="navlinks"></div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="cobrand" id="cobrand"></div>
+    <small id="h-kicker"></small>
+    <h1 id="h-titulo"></h1>
+    <p id="h-sub"></p>
+    <div class="meta" id="h-meta"></div>
+    <a class="btn" href="#practica">Ir a la práctica</a><a class="btn ghost" href="#objetivos">Ver objetivos</a>
+  </div>
+</header>
+
+<section id="objetivos"><div class="wrap">
+  <div class="kicker">Al terminar esta clase</div>
+  <h2>Objetivos de aprendizaje</h2>
+  <p class="lead">Lo que podrás hacer, no solo saber.</p>
+  <div class="grid g3" id="objs"></div>
+</div></section>
+
+<section id="agenda"><div class="wrap">
+  <div class="kicker">Ruta de la sesión</div>
+  <h2>Agenda</h2>
+  <p class="lead" id="ag-lead"></p>
+  <div class="ag" id="ag"></div>
+</div></section>
+
+<section id="concepto"><div class="wrap">
+  <div class="kicker">Concepto clave</div>
+  <h2 id="c-titulo"></h2>
+  <p class="lead" id="c-lead"></p>
+  <div class="split">
+    <div id="layers"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="cifras"><div class="wrap">
+  <div class="kicker">Evidencia</div>
+  <h2 id="s-titulo"></h2>
+  <p class="lead" id="s-lead"></p>
+  <div class="grid g4" id="stats"></div>
+  <p class="src" id="s-src"></p>
+</div></section>
+
+<section id="practica"><div class="wrap">
+  <div class="kicker">Manos a la obra</div>
+  <h2 id="p-titulo"></h2>
+  <p class="lead" id="p-lead"></p>
+  <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
+    <div class="card" id="pasos"></div>
+    <div>
+      <div class="prompt" id="prompt"><button class="btn sm copy" id="copyp">Copiar</button><span id="ptxt"></span></div>
+      <div class="aviso" id="p-aviso"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <div class="kicker">Comprobación</div>
+  <h2>¿Quedó claro?</h2>
+  <p class="lead">Respuesta inmediata. Nada se envía ni se califica. <span class="score" id="score"></span></p>
+  <div id="qs"></div>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+  <div class="kicker">Participación</div>
+  <h2>Preguntas en vivo</h2>
+  <p class="lead">Las respuestas se guardan en este navegador. Al final, copia o descarga el resumen en Markdown.</p>
+  <div class="filters" id="filters"></div>
+  <div id="pqs"></div>
+  <div class="addq"><input id="newq" placeholder="Agregar una pregunta del grupo…" aria-label="Nueva pregunta"><button class="btn sm az" id="addq">Agregar</button></div>
+  <div class="bar"><span class="count" id="count"></span>
+    <button class="btn sm az" id="copy">Copiar resumen</button>
+    <button class="btn sm lt" id="dl">Descargar .md</button>
+    <button class="btn sm lt" id="clr">Borrar respuestas</button>
+  </div>
+</div></section>
+
+<section id="cierre"><div class="wrap">
+  <div class="kicker">Cierre</div>
+  <h2>Para llevar</h2>
+  <p class="lead" id="cl-lead"></p>
+  <div class="grid g3">
+    <div class="cierre"><h3>Ideas clave</h3><ul id="cl-ideas"></ul></div>
+    <div class="cierre"><h3>Tarea</h3><ul id="cl-tarea"></ul></div>
+    <div class="cierre res"><h3>Recursos</h3><ul id="cl-rec"></ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="{{LOGO_AZUL}}" alt="Practical AI">
+  <span id="pie"></span>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== CONTENIDO DE LA CLASE: edite solo este objeto ================== */
+const D={
+  meta:{
+    id:"PAI-EJEMPLO-M1S1",                 // clave única: separa las respuestas guardadas de cada clase
+    kicker:"Curso de ejemplo · Módulo 1 · Sesión 1",
+    titulo:"IA generativa aplicada: de la curiosidad al flujo de trabajo",
+    sub:"Qué es, qué no es y cómo usarla con criterio en tu trabajo diario, con un ejercicio práctico desde el minuto 30.",
+    fecha:"[POR CONFIRMAR] fecha", duracion:"90 min", docente:"Dr. Arturo Cervantes", modalidad:"En línea, en vivo",
+    cliente:{nombre:"LOGO DEL CLIENTE", logo:""},   // logo: data URI o URL. Vacío = muestra el recuadro de ejemplo. Sin cliente: cliente:null
+    pie:"Practical AI® · Material de clase elaborado con asistencia de IA · Revisado por el docente"
+  },
+  objetivos:[
+    {t:"Distinguir",d:"Diferenciar IA generativa, IA predictiva y automatización, con un ejemplo de tu área.",nivel:"Comprender"},
+    {t:"Redactar",d:"Escribir un prompt con rol, contexto, tarea y formato que produzca un entregable útil.",nivel:"Aplicar"},
+    {t:"Verificar",d:"Detectar errores o invenciones en una respuesta y contrastarla con una fuente.",nivel:"Evaluar"}
+  ],
+  agendaLead:"Toca un bloque para marcarlo como \"ahora\" durante la clase.",
+  agenda:[
+    {t:"0:00",h:"Apertura y diagnóstico rápido",d:"¿Qué usan hoy? Encuesta de 3 preguntas.",tipo:"disc"},
+    {t:"0:10",h:"Qué es y qué no es la IA generativa",d:"Modelo mental en cuatro capas.",tipo:"expo"},
+    {t:"0:30",h:"Práctica guiada: tu primer prompt profesional",d:"Plantilla RCTF sobre un caso real.",tipo:"prac"},
+    {t:"0:60",h:"Verificación y riesgos",d:"Alucinaciones, datos sensibles, sesgos.",tipo:"expo"},
+    {t:"0:75",h:"Comprobación y preguntas",d:"Quiz de 3 reactivos y preguntas en vivo.",tipo:"eval"},
+    {t:"0:85",h:"Cierre y tarea",d:"Qué llevar a la próxima sesión.",tipo:"disc"}
+  ],
+  concepto:{
+    titulo:"Cómo funciona una IA generativa, en cuatro capas",
+    lead:"Toca una capa para ver la explicación y un ejemplo.",
+    capas:[
+      {t:"Tu criterio",s:"Decides, verificas y firmas",d:"La IA propone; la persona responsable valida. Ningún entregable sale sin revisión humana.",ej:"Un abogado revisa la cita de jurisprudencia antes de usarla en un escrito."},
+      {t:"La respuesta",s:"Texto, tabla, imagen, código",d:"El resultado es probable, no necesariamente verdadero. Su calidad depende del encargo y del contexto.",ej:"Una tabla comparativa con fuentes que hay que abrir y comprobar."},
+      {t:"El prompt y el contexto",s:"Rol, contexto, tarea, formato",d:"Es la parte que tú controlas. Un buen encargo reduce errores más que cambiar de herramienta.",ej:"\"Actúa como analista… con estos datos… entrega una tabla de 5 filas…\""},
+      {t:"El modelo",s:"Entrenado con grandes volúmenes de texto",d:"Predice la continuación más probable. No consulta una base de datos de hechos salvo que se le conecte una.",ej:"Por eso puede inventar una referencia con formato impecable."}
+    ]
+  },
+  cifras:{
+    titulo:"Por qué importa hoy",
+    lead:"Ejemplo de bloque de evidencia. Cada cifra lleva fuente y fecha.",
+    items:[
+      {n:"00 %",l:"[EJEMPLO] Cifra clave con una línea de contexto",f:"Fuente, año [POR CONFIRMAR]"},
+      {n:"0.0×",l:"[EJEMPLO] Segunda cifra",f:"Fuente, año [POR CONFIRMAR]"},
+      {n:"000",l:"[EJEMPLO] Tercera cifra",f:"Fuente, año [POR CONFIRMAR]"},
+      {n:"0 de 10",l:"[EJEMPLO] Cuarta cifra",f:"Fuente, año [POR CONFIRMAR]"}
+    ],
+    src:"Sustituya las cifras de ejemplo por datos verificados. Etiquetas: [HECHO] · [ESTIMACIÓN] · [POR CONFIRMAR]."
+  },
+  practica:{
+    titulo:"Tu primer prompt profesional",
+    lead:"Copia la plantilla, llena lo que está entre corchetes con un caso de tu trabajo y compara el resultado con tu compañero.",
+    pasos:["Elige una tarea real que hagas cada semana.","Llena los cuatro bloques de la plantilla.","Ejecuta el prompt en la herramienta indicada por el docente.","Marca en la respuesta una afirmación que debas verificar."],
+    prompt:"ROL: Actúa como [experto en ___].\nCONTEXTO: Trabajo en [área/organización]. El público es [quién lo va a leer].\nTAREA: [Qué necesitas, con un verbo: resume, compara, redacta…].\nFORMATO: Entrega [tabla / lista / correo] de máximo [N] [líneas/palabras]. Señala con [POR CONFIRMAR] lo que no puedas sustentar.",
+    aviso:"⚠️ No pegues datos personales, de pacientes o de clientes en herramientas no autorizadas por tu institución."
+  },
+  quiz:[
+    {p:"¿Qué hace un modelo de lenguaje cuando responde?",o:["Busca la respuesta en una base de datos verificada","Predice la continuación más probable del texto","Copia un documento de internet"],c:1,e:"Predice texto probable; por eso puede sonar seguro y estar equivocado."},
+    {p:"¿Cuál de estos elementos mejora más la calidad de la respuesta?",o:["Cambiar de herramienta","Escribir en mayúsculas","Dar contexto y especificar el formato de salida"],c:2,e:"El encargo claro (rol, contexto, tarea, formato) es lo que más controlas."},
+    {p:"Una respuesta cita un artículo con autor y año. ¿Qué haces?",o:["La uso tal cual","Abro la fuente y compruebo que existe y dice eso","Le pido a la IA que confirme que es real"],c:1,e:"La verificación es humana y contra la fuente original."}
+  ],
+  preguntas:[
+    {p:"¿En qué tarea de tu semana probarías primero la IA?",g:"hoy"},
+    {p:"¿Qué información de tu trabajo nunca pondrías en una IA pública?",g:"hoy"},
+    {p:"¿Qué te genera más desconfianza de estas herramientas?",g:"hoy"},
+    {p:"¿Qué herramienta te gustaría que revisáramos la próxima sesión?",g:"tiempo"}
+  ],
+  cierre:{
+    lead:"Tres ideas, una tarea y dónde seguir aprendiendo.",
+    ideas:["La IA propone; tú decides y verificas.","El prompt es un encargo: rol, contexto, tarea, formato.","Datos sensibles, solo en herramientas autorizadas."],
+    tarea:["Aplica la plantilla a 2 tareas reales.","Trae una respuesta con un error que hayas detectado.","Entrega: [POR CONFIRMAR] fecha y medio."],
+    recursos:[{t:"Plantilla RCTF (este documento)",u:"#practica"},{t:"Practical AI",u:"https://practicalai.tech/"}]
+  }
+};
+/* ================== FIN DEL CONTENIDO ================== */
+
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const hl=s=>esc(s).replace(/\[[^\]]+\]/g,m=>`<span class="ph">${m}</span>`);
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+const M=D.meta;
+document.title=M.titulo+" · Practical AI®";
+document.documentElement.style.setProperty("--iso",`url("{{ISO_BLANCO}}")`);
+
+/* Portada */
+$("#h-kicker").textContent=M.kicker;$("#h-titulo").textContent=M.titulo;$("#h-sub").textContent=M.sub;
+$("#h-meta").innerHTML=[["Fecha",M.fecha],["Duración",M.duracion],["Docente",M.docente],["Modalidad",M.modalidad]].filter(x=>x[1]).map(([k,v])=>`<span>${k}: <b>${esc(v)}</b></span>`).join("");
+if(M.cliente){$("#cobrand").innerHTML=M.cliente.logo?`<img src="${esc(M.cliente.logo)}" alt="${esc(M.cliente.nombre)}">`:`<span class="cli">${esc(M.cliente.nombre)}</span>`}
+$("#pie").textContent=M.pie;
+
+/* Navegación */
+const NAV=[["objetivos","Objetivos"],["agenda","Agenda"],["concepto","Concepto"],["cifras","Evidencia"],["practica","Práctica"],["quiz","Comprobación"],["preguntas","Preguntas"],["cierre","Cierre"]];
+NAV.forEach(([id,t])=>$("#navlinks").append(Object.assign(el("a",null,t),{href:"#"+id})));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#navlinks a").forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+NAV.forEach(([id])=>io.observe(document.getElementById(id)));
+addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+
+/* Objetivos */
+D.objetivos.forEach((o,i)=>$("#objs").append(el("div","card obj",`<div class="n">${i+1}</div><div><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p><span class="bloom">${esc(o.nivel)}</span></div>`)));
+
+/* Agenda */
+const TIPOS={expo:"Exposición",prac:"Práctica",disc:"Diálogo",eval:"Evaluación"};
+$("#ag-lead").textContent=D.agendaLead;
+D.agenda.forEach((a,i)=>{const it=el("div","it",`<span class="t">${esc(a.t)}</span><div><h3>${esc(a.h)}</h3><p>${esc(a.d)}</p></div><span class="tipo ${a.tipo}">${TIPOS[a.tipo]||a.tipo}</span>`);
+  it.tabIndex=0;it.onclick=()=>{document.querySelectorAll(".ag .it").forEach(x=>x.classList.remove("ahora"));it.classList.add("ahora")};it.onkeydown=e=>{if(e.key==="Enter")it.onclick()};$("#ag").append(it)});
+
+/* Concepto */
+const C=D.concepto;$("#c-titulo").textContent=C.titulo;$("#c-lead").textContent=C.lead;
+const show=i=>{const c=C.capas[i];document.querySelectorAll(".layer").forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-pressed",j===i)});
+  $("#detail").innerHTML=`<h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${c.ej?`<div class="ej"><b>Ejemplo:</b> ${esc(c.ej)}</div>`:""}`};
+C.capas.forEach((c,i)=>{const b=el("button","layer",`<b>${esc(c.t)}</b><span>${esc(c.s)}</span>`);b.onclick=()=>show(i);$("#layers").append(b)});show(0);
+
+/* Cifras */
+const S=D.cifras;$("#s-titulo").textContent=S.titulo;$("#s-lead").textContent=S.lead;$("#s-src").textContent=S.src;
+S.items.forEach(s=>$("#stats").append(el("div","card stat",`<b>${esc(s.n)}</b><span>${esc(s.l)}</span><em>${esc(s.f)}</em>`)));
+
+/* Práctica */
+const P=D.practica;$("#p-titulo").textContent=P.titulo;$("#p-lead").textContent=P.lead;$("#p-aviso").textContent=P.aviso;
+$("#pasos").innerHTML="<h3 style='font-size:17px;margin-bottom:12px'>Pasos</h3>"+P.pasos.map((p,i)=>`<div class="paso"><b>${i+1}.</b><span>${esc(p)}</span></div>`).join("");
+$("#ptxt").innerHTML=hl(P.prompt);
+$("#copyp").onclick=()=>navigator.clipboard.writeText(P.prompt).then(()=>toast("Prompt copiado"));
+
+/* Quiz */
+let ok=0,resp=0;const upd=()=>$("#score").textContent=resp?`Llevas ${ok} de ${resp}.`:"";
+D.quiz.forEach((q,qi)=>{const w=el("div","card q",`<h3>${qi+1}. ${esc(q.p)}</h3>`);const fb=el("div","fb");let done=false;
+  q.o.forEach((o,oi)=>{const b=el("button","opt",esc(o));b.onclick=()=>{if(done)return;done=true;resp++;
+    if(oi===q.c){ok++;b.classList.add("ok");fb.innerHTML="✅ "+esc(q.e)}else{b.classList.add("no");w.querySelectorAll(".opt")[q.c].classList.add("ok");fb.innerHTML="❌ "+esc(q.e)}upd()};w.append(b)});
+  w.append(fb);$("#qs").append(w)});
+
+/* Preguntas en vivo */
+const KEY="pai-clase-"+M.id;let st=JSON.parse(localStorage.getItem(KEY)||'{"r":{},"extra":[]}');let filtro="todas";
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const all=()=>D.preguntas.map((q,i)=>({...q,k:"p"+i})).concat(st.extra.map((q,i)=>({p:q,g:"grupo",k:"x"+i})));
+const FIL=[["todas","Todas"],["hoy","Para hoy"],["tiempo","Si da tiempo"],["grupo","Del grupo"],["pend","Pendientes"]];
+FIL.forEach(([k,t])=>{const b=el("button","fbtn"+(k==="todas"?" on":""),t);b.onclick=()=>{filtro=k;document.querySelectorAll(".fbtn").forEach(x=>x.classList.toggle("on",x===b));render()};$("#filters").append(b)});
+function render(){const L=all();$("#pqs").innerHTML="";
+  L.filter(q=>filtro==="todas"||(filtro==="pend"?!(st.r[q.k]||"").trim():q.g===filtro)).forEach(q=>{
+    const d=el("div","pq"+((st.r[q.k]||"").trim()?" done":""),`<div class="who">${{hoy:"Para hoy",tiempo:"Si da tiempo",grupo:"Del grupo"}[q.g]}</div><h3>${esc(q.p)}</h3>`);
+    const ta=el("textarea");ta.value=st.r[q.k]||"";ta.placeholder="Respuesta o notas…";ta.oninput=()=>{st.r[q.k]=ta.value;save();d.classList.toggle("done",!!ta.value.trim());cnt()};d.append(ta);$("#pqs").append(d)});cnt()}
+const cnt=()=>{const L=all();$("#count").textContent=`${L.filter(q=>(st.r[q.k]||"").trim()).length} de ${L.length} respondidas`};
+const md=()=>`# ${M.titulo}\n\n${M.kicker} · ${M.fecha}\n\n## Preguntas en vivo\n\n`+all().map((q,i)=>`### ${i+1}. ${q.p}\n\n${(st.r[q.k]||"").trim()||"_Sin respuesta_"}\n`).join("\n")+`\n---\n${M.pie}\n`;
+$("#copy").onclick=()=>navigator.clipboard.writeText(md()).then(()=>toast("Resumen copiado"));
+$("#dl").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([md()],{type:"text/markdown"}));a.download=M.id+"_preguntas.md";a.click()};
+$("#clr").onclick=()=>{if(st.extra.length||Object.keys(st.r).length){st={r:{},extra:[]};save();render();toast("Respuestas borradas")}};
+$("#addq").onclick=()=>{const v=$("#newq").value.trim();if(!v)return;st.extra.push(v);save();$("#newq").value="";render()};
+$("#newq").onkeydown=e=>{if(e.key==="Enter")$("#addq").onclick()};
+render();
+
+/* Cierre */
+const K=D.cierre;$("#cl-lead").textContent=K.lead;
+$("#cl-ideas").innerHTML=K.ideas.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#cl-tarea").innerHTML=K.tarea.map(x=>`<li>${hl(x)}</li>`).join("");
+$("#cl-rec").innerHTML=K.recursos.map(r=>`<li><a href="${esc(r.u)}" ${r.u.startsWith("http")?'target="_blank" rel="noopener"':""}>${esc(r.t)}</a></li>`).join("");
+</script>
+</body>
+</html>

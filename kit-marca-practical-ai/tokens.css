@@ -1,0 +1,23 @@
+/* Practical AI® · Tokens de marca para cursos · v0.1 (11-dic-2026)
+   [HECHO] = tomado del logo oficial. [SUPUESTO] = propuesta pendiente de validar. */
+:root{
+  /* Color */
+  --pai-azul:#016BB8;     /* [HECHO] azul del logo (muestreo de logo-practical-ai-small.png) */
+  --pai-marino:#0B2545;   /* [SUPUESTO] fondo oscuro y texto principal */
+  --pai-cielo:#7CC4F2;    /* [SUPUESTO] acento sobre fondo oscuro */
+  --pai-ambar:#F2A541;    /* [SUPUESTO] énfasis, botones, "hoy" */
+  --pai-verde:#00857F;    /* [SUPUESTO] correcto / logrado */
+  --pai-rojo:#C0392B;     /* [SUPUESTO] alerta / error */
+  --pai-niebla:#E6F0F9;   /* tinte claro del azul para tarjetas destacadas */
+  --pai-papel:#F4F7FB;    /* fondo general */
+  --pai-blanco:#FFFFFF;
+  --pai-linea:#D6DEE8;    /* bordes y divisores */
+  --pai-gris:#5A6B7D;     /* texto secundario */
+  /* Tipografía [SUPUESTO]: fuentes del sistema, sin descargas */
+  --pai-font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pai-font-mono:Consolas,"SF Mono",Menlo,monospace;
+  /* Forma */
+  --pai-radio:14px;
+  --pai-radio-pill:999px;
+  --pai-sombra:0 1px 2px rgba(11,37,69,.06),0 4px 16px rgba(11,37,69,.06);
+}
